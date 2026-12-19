@@ -9,3 +9,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
+
+local/
+*.pt
+*.npy
+*.npz
+.env

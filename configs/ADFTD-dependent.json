@@ -1,0 +1,41 @@
+{
+  "d_model": 128,
+  "learning_rate": 3e-05,
+  "max_epochs": 6,
+  "patience": 6,
+  "augmentations": [
+    "flip0.",
+    "frequency0.",
+    "jitter0.",
+    "mask0.25",
+    "channel0.",
+    "drop0."
+  ],
+  "dataset": "ADFTD-dependent",
+  "seq_len": 256,
+  "enc_in": 19,
+  "e_layers": 2,
+  "n_heads": 8,
+  "dropout": 0.0,
+  "patch_len": 32,
+  "stride": 16,
+  "top_k": 8,
+  "self_loop": 1.0,
+  "polynomial_orders": [
+    2,
+    3,
+    4
+  ],
+  "n_bands": 3,
+  "seeds": [
+    42,
+    43,
+    2022,
+    2023,
+    2024
+  ],
+  "batch_size": 64,
+  "clip": 4.0,
+  "weight_decay": 0.0,
+  "architecture_source": "provisional"
+}

@@ -1,0 +1,25 @@
+{
+  "data_path": ".",
+  "seq_len": 512,
+  "enc_in": 16,
+  "num_classes": 3,
+  "normalization": "train_only",
+  "patch_len": 32,
+  "stride": 16,
+  "d_model": 128,
+  "e_layers": 2,
+  "top_k": 8,
+  "seeds": [
+    42,
+    43,
+    2022,
+    2023,
+    2024
+  ],
+  "max_epochs": 100,
+  "patience": 10,
+  "learning_rate": 0.0001,
+  "augmentations": [
+    "none"
+  ]
+}

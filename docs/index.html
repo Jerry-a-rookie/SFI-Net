@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SFI-Net · Spectral playground</title><link rel="stylesheet" href="style.css">
+<body><main>
+<nav><strong><svg width="39" height="25" viewBox="0 0 42 26"><path d="M1 2Q5 24 41 24" stroke="#4472c4"/><path d="M1 24Q21 -19 41 24" stroke="#149d87"/><path d="M1 24Q37 24 41 2" stroke="#ed9555"/></svg>SFI-Net</strong><span>MEDICAL TIME SERIES &nbsp; / &nbsp; INTERACTIVE LAB</span><a href="assets/architecture.png">Architecture ↗</a></nav>
+<header><div><small>GRAPH SIGNAL PROCESSING</small><h1>Spectral playground</h1><p>Edit a graph, adjust its filter and compare a shared reference with two sample-specific calculations.</p></div><button id="reset">↺ &nbsp; Reset example</button></header>
+<section class="grid">
+<article><h2><b>01</b> Sample graph</h2>
+<div class="row"><select id="preset" aria-label="Graph example"><option>Two clusters</option><option>Ring</option><option>Irregular</option></select><label>Top-k <input id="top" type="range" min="1" max="7" value="3"><output id="kv"></output></label></div>
+<svg id="graph" viewBox="0 0 340 196"></svg>
+<label class="row"><span id="edge"></span><input type="range" id="weight" min="0" max="1" step=".01"><output id="wv"></output></label>
+<p>Select two nodes to edit a link. Set its score to zero to remove it. Drag nodes to rearrange the view.</p></article>
+<article><h2><b>02</b> Frequency response</h2>
+<div class="row"><span id="legend"></span><div id="tabs"><button>2</button><button class="on">3</button><button>5</button> bands</div></div>
+<svg id="curve" viewBox="0 0 540 224"></svg>
+<div id="sliders"></div><p id="hint"></p></article></section>
+<article class="verify"><div class="row"><h2><b>03</b> Spectral verification</h2><select aria-label="Inspect band" id="band"></select></div>
+<p>Each cell shows |Uₛᵀ F Uₛ| for the selected band. Off-diagonal cells can reveal mixing across sample frequencies.</p>
+<div id="maps"></div><div id="stats"></div>
+<details><summary>How the calculations work</summary>
+<p>Eight synthetic nodes have editable nonnegative similarity scores. Row-wise Top-k selection is averaged with its transpose before adding unit self-loops. L = I − D⁻¹ᐟ² A D⁻¹ᐟ². The reference is the mean of the three unedited preset Laplacians at k = 3. Node coordinates affect layout only.</p>
+<p>For t = λ/2 and order p, the endpoint gains are (1 − t)ᵖ and tᵖ. The middle receives the remainder. Slider values are normalized to sum to one. Two and five bands use the fixed fourth-order grouping. Spectral ticks show the eigenvalues of this graph.</p>
+<p>The shared operator uses the same response on the reference Laplacian. This controlled illustration differs from the original index-based model. Explicit evaluation uses a Jacobi eigensolver. Recurrence uses a finite Chebyshev expansion in L − I. The heatmaps use square-root color scaling from 0 to 1.</p>
+<p>The residual is ‖offdiag(Ūᵀ L Ū)‖F / ‖L‖F. Mixing is measured by ‖L Fref − Fref L‖F / ‖L‖F. The last two errors use maximum absolute entries for the selected operator difference and the sum of all sample filters minus I. All calculations run locally in double precision.</p></details></article>
+<footer>SFI-Net &nbsp; / &nbsp; Synthetic illustration · No patient data &nbsp; <a href="assets/results.png">Paper results ↗</a></footer>
+</main><script src="lab.js"></script></body></html>
