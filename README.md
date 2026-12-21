@@ -103,6 +103,8 @@ python run.py --dataset APAVA --data datasets/APAVA --check
 python run.py --dataset APAVA --data datasets/APAVA
 ```
 
+[Baseline hyperparameters and batch sizes](BASELINES.md) cover all 19 comparison models, including the CD-STIN reproduction.
+
 [Configuration notes](CONFIGS.md) distinguish checked architecture settings from provisional presets. The graph, filter and fusion are shared between the plugin and the classifier.
 
 ### Data and acknowledgements
