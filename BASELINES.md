@@ -71,6 +71,8 @@ The [Medformer paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash
 
 ### CD-STIN reproduction
 
+Implementation: [models/cdstin.py](models/cdstin.py). This is our classification adaptation of CD-STIN.
+
 We implemented CD-STIN from Figures 2–4 of [Dong et al. (2025)](https://doi.org/10.1016/j.cmpb.2025.108982). The authors' code was unavailable to us at the time. These settings describe our implementation.
 
 | Component | Setting |
