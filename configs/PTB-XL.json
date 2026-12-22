@@ -29,7 +29,7 @@
     2023,
     2024
   ],
-  "batch_size": 64,
+  "batch_size": 32,
   "clip": 4.0,
   "weight_decay": 0.0,
   "architecture_source": "sensitivity"

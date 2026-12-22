@@ -85,4 +85,4 @@ We implemented CD-STIN from Figures 2–4 of [Dong et al. (2025)](https://doi.or
 
 ## SFI-Net architecture reference
 
-For ADFTD-independent, APAVA and PTB-XL, the reference uses patch length 32, stride 16, width 128, two encoder layers, top-k 8, adaptive orders 2–4 and three bands. The trainer uses Adam, batch size 64, gradient norm limit 4 and validation macro-F1 with validation loss to break ties. See [the model settings](CONFIGS.md) for other protocols.
+For ADFTD-independent, APAVA and PTB-XL, the reference uses patch length 32, stride 16, width 128, two encoder layers, top-k 8, adaptive orders 2–4 and three bands. The SFI-Net main-experiment trainer uses Adam, batch size 32, gradient norm limit 4 and validation macro-F1 with validation loss to break ties. See [the model settings](CONFIGS.md) for other protocols.

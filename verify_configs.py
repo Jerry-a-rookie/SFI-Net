@@ -24,7 +24,9 @@ for p in files:
         c[k]
         for k in "patch_len stride top_k d_model e_layers n_heads dropout n_bands self_loop polynomial_orders".split()
     ] == [32, 16, 8, 128, 2, 8, 0, 3, 1, [2, 3, 4]]
-    assert c["weight_decay"] == 0 and c["clip"] == 4 and c["batch_size"] == 64
+    assert c["weight_decay"] == 0 and c["clip"] == 4
+    assert c["batch_size"] == 32
+    assert c["learning_rate"] == 1e-4 and c["max_epochs"] == 100 and c["patience"] == 10
     if p.stem in checks:
         k, count = checks[p.stem]
         net = SFINet(num_class=k, **{key: c[key] for key in KEYS})

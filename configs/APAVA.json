@@ -1,8 +1,8 @@
 {
   "d_model": 128,
   "learning_rate": 0.0001,
-  "max_epochs": 40,
-  "patience": 20,
+  "max_epochs": 100,
+  "patience": 10,
   "augmentations": [
     "flip0.2",
     "frequency0.2",
@@ -34,7 +34,7 @@
     2023,
     2024
   ],
-  "batch_size": 64,
+  "batch_size": 32,
   "clip": 4.0,
   "weight_decay": 0.0,
   "architecture_source": "sensitivity"
