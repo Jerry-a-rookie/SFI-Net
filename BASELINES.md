@@ -18,7 +18,7 @@ Each comparison uses the same split and evaluation metrics within a protocol. Fo
 
 ## Batch sizes by protocol
 
-Batch sizes follow the [Medformer classification scripts](https://github.com/DL4mHealth/Medformer/tree/446275f27b713a9f09917a6ba0bc51a18e921597/scripts/classification).
+The following reference batch sizes are from the original [Medformer classification scripts](https://github.com/DL4mHealth/Medformer/tree/446275f27b713a9f09917a6ba0bc51a18e921597/scripts/classification).
 
 | Protocol | Medformer framework batch | Medformer patch lengths (× multiplicity) |
 |---|---:|---|
@@ -30,7 +30,7 @@ Batch sizes follow the [Medformer classification scripts](https://github.com/DL4
 | FLAAP | 32 | 2, 4, 8 |
 | UCI-HAR | 32 | 4×2, 8×2 |
 
-The 41 task commands cover all seven models below for the five medical protocols and Transformer, Crossformer and Medformer for FLAAP and UCI-HAR. Patch lists apply only to Medformer. Other backbones have separate loaders and batch settings.
+The 41 task commands cover all seven models below for the five medical protocols and Transformer, Crossformer and Medformer for FLAAP and UCI-HAR. Patch lists apply only to Medformer. These are reference settings. All models in our server main experiments use batch size 32, up to 100 epochs and patience 10.
 
 ## Medformer classification framework
 

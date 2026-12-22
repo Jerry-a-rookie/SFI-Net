@@ -17,7 +17,7 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
-def arrays(path, dependent=False):
+def arrays(path, split_unit="subject"):
     load = lambda k: np.load(path / (k + ".npy"), allow_pickle=False)
     x, y, ids = load("X"), load("y"), load("subject_ids")
     if ids.shape != (len(x),) or ids.dtype.kind not in "iuU":
@@ -26,7 +26,7 @@ def arrays(path, dependent=False):
     if set(splits) != {"train", "val", "test"}:
         raise ValueError("Expected train, val, test")
     flat = sum(splits.values(), [])
-    unit = np.arange(len(x)) if dependent else ids
+    unit = np.arange(len(x)) if split_unit == "sample" else ids
     if len(flat) != len(set(flat)) or set(flat) != set(unit.tolist()):
         raise ValueError("Split overlap, duplicates or incomplete coverage")
     return x, y, {k: np.flatnonzero(np.isin(unit, v)) for k, v in splits.items()}
@@ -150,6 +150,8 @@ def main():
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--dataset")
     g.add_argument("--config", type=Path)
+    p.add_argument("--split-unit", choices=("subject", "sample"), default=None,
+                   help="Interpret splits.json entries as subject IDs or zero-based sample indices")
     p.add_argument("--data", type=Path)
     p.add_argument("--check", action="store_true")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -166,8 +168,14 @@ def main():
         c = {**base, **c, "architecture_source": "custom", "dataset": "custom"}
     if c["architecture_source"] == "provisional":
         print("Reference settings only. Exact training configuration unconfirmed.")
+    split_unit = a.split_unit or (
+        "sample" if a.dataset in {"ADFTD-dependent", "FLAAP", "UCI-HAR"} else "subject"
+    )
+    c["split_unit"] = split_unit
+    if split_unit == "sample" and not (path / "splits.json").is_file():
+        raise FileNotFoundError("Sample-level evaluation requires splits.json with sample indices")
     if a.config or a.dataset == "ADFTD-dependent" or (path / "splits.json").is_file():
-        raw = arrays(path, a.dataset == "ADFTD-dependent")
+        raw = arrays(path, split_unit)
     else:
         bundle = load_dataset(a.dataset, str(path))
         raw = bundle.x, bundle.y, split_indices(bundle)

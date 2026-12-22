@@ -63,14 +63,14 @@ The [block](sfinet/block.py) also runs as a standalone PyTorch file. Diagnostics
 
 **Bring your own medical data** · Train and evaluate on your own infrastructure.
 
-Use local arrays and a subject split. The training program performs no uploads. Keep identifiers, source arrays, outputs and checkpoints in controlled storage outside your public repository.
+Use local arrays and provide the study split as subject IDs or, with --split-unit sample, zero-based sample indices. The training program performs no uploads. Keep identifiers, source arrays, outputs and checkpoints in controlled storage outside your public repository.
 
 | File | Required contents |
 | --- | --- |
 | X.npy | Real finite windows [samples, time, channels] |
 | y.npy | Integer class indices starting at zero, one per window |
 | subject_ids.npy | One pseudonymous integer or Unicode ID per window |
-| splits.json | Three disjoint arrays of subject IDs named train, val and test |
+| splits.json | Disjoint train, val and test lists of subject IDs or sample indices |
 | config.json | [Configuration example](examples/hospital.json) with dimensions matching X |
 
 ```bash
@@ -78,7 +78,7 @@ python run.py --config /private/study/config.json --check
 python run.py --config /private/study/config.json --out /private/study/runs
 ```
 
-The default custom pipeline standardizes each channel using training windows only. It reports class counts and flags constant channels. Each split needs every class for the reported AUROC. Keep all windows from one patient together. The model supports single-label classification. See [Data preparation](DATA.md) for split examples and benchmark layouts.
+The default custom pipeline standardizes each channel using training windows only. It reports class counts and flags constant channels. Each split needs every class for the reported AUROC. For subject-independent evaluation, keep all windows from one patient together. Sample-level splits can share participants across sets. The model supports single-label classification. See [Data preparation](DATA.md) for split examples and benchmark layouts.
 
 ### Experiments
 
